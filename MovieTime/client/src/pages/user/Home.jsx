@@ -5,7 +5,7 @@ import TrailerSection from "@/components/movies/TrailerSection";
 const Home = () => {
   return (
     <>
-      {/* <HeroSection/> */}
+      <HeroSection />
       <FeaturedSection />
       <TrailerSection />
     </>

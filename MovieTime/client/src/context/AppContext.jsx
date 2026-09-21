@@ -1,4 +1,12 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+/* eslint-disable react-refresh/only-export-components */
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import axios from "axios";
 import { useAuth, useUser } from "@clerk/clerk-react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -11,6 +19,7 @@ export const AppProvider = ({ children }) => {
   const [isAdmin, setIsAdmin] = useState(false);
   const [isCheckingAdmin, setIsCheckingAdmin] = useState(true);
   const [shows, setShows] = useState([]);
+  const [isFetchingShows, setIsFetchingShows] = useState(true);
   const [favoriteMovies, setFavoriteMovies] = useState([]);
   // true trong khi đang fetch favorites lần đầu — để phân biệt "đang load" vs "thật sự rỗng"
   const [isFetchingFavorites, setIsFetchingFavorites] = useState(false);
@@ -24,15 +33,7 @@ export const AppProvider = ({ children }) => {
   const isSignedIn = !!user;
 
   // ================== AUTH & ROLE ==================
-  useEffect(() => {
-    if (!isLoaded) return;
-    if (user) {
-      fetchIsAdmin();
-      fetchFavoriteMovies();
-    }
-  }, [isLoaded, user]);
-
-  const fetchIsAdmin = async () => {
+  const fetchIsAdmin = useCallback(async () => {
     try {
       setIsCheckingAdmin(true); // bắt đầu check
 
@@ -74,11 +75,12 @@ export const AppProvider = ({ children }) => {
       // Quan trọng: đảm bảo luôn dừng loading
       setIsCheckingAdmin(false);
     }
-  };
+  }, [getToken, location.pathname, navigate]);
 
   // ================== MOVIES ==================
-  const fetchShows = async () => {
+  const fetchShows = useCallback(async () => {
     try {
+      setIsFetchingShows(true);
       const { data } = await api.get("/api/show/all");
       if (data.success) {
         // lọc thêm 1 lần ở client cho chắc
@@ -89,15 +91,17 @@ export const AppProvider = ({ children }) => {
       }
     } catch (error) {
       console.error("fetchShows error:", error);
+    } finally {
+      setIsFetchingShows(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchShows();
-  }, []);
+  }, [fetchShows]);
 
   // ================== FAVORITES ==================
-  const fetchFavoriteMovies = async () => {
+  const fetchFavoriteMovies = useCallback(async () => {
     const cacheKey = `favorites_${user?.id}`;
 
     // 1. Hiện dữ liệu cũ đã lưu
@@ -126,8 +130,15 @@ export const AppProvider = ({ children }) => {
     } finally {
       setIsFetchingFavorites(false);
     }
-  };
+  }, [getToken, user?.id]);
 
+  useEffect(() => {
+    if (!isLoaded) return;
+    if (user) {
+      fetchIsAdmin();
+      fetchFavoriteMovies();
+    }
+  }, [isLoaded, user, fetchIsAdmin, fetchFavoriteMovies]);
 
   const syncFavorites = async () => {
     try {
@@ -261,6 +272,7 @@ export const AppProvider = ({ children }) => {
     isAdmin,
     isCheckingAdmin,
     shows,
+    isFetchingShows,
     fetchShows,
     image_base_url,
     favoriteMovies,
