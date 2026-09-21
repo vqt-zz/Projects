@@ -11,7 +11,7 @@ import axios from "axios";
 import { useAuth, useUser } from "@clerk/clerk-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import api, { authorizedApi } from "../utils/api.js";
+import api, { authorizedApi, handleApiError } from "../utils/api.js";
 
 export const AppContext = createContext();
 
@@ -65,11 +65,7 @@ export const AppProvider = ({ children }) => {
         }
       } else {
         console.error("fetchIsAdmin error:", error);
-        toast.error(
-          error.response?.data?.message ||
-            error.message ||
-            "Failed to fetch admin status",
-        );
+        handleApiError(error, "Failed to fetch admin status");
       }
     } finally {
       // Quan trọng: đảm bảo luôn dừng loading
@@ -250,11 +246,7 @@ export const AppProvider = ({ children }) => {
     } catch (error) {
       if (favoriteRequestToken.current.get(movieId) !== token) return;
       console.error("toggleFavorite error:", error);
-      toast.error("Failed to update favorite. Please try again.", {
-        id: "favorite-toggle",
-        style: { background: "#000", color: "#fff" },
-        iconTheme: { primary: "#fff", secondary: "#000" },
-      });
+      handleApiError(error, "Failed to update favorite. Please try again.");
       // Đồng bộ lại đúng trạng thái thật từ server khi có lỗi, thay vì tự
       // đoán rollback (an toàn hơn vì có thể đã bấm nhiều lần trong lúc chờ).
       syncFavorites();
