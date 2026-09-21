@@ -1,47 +1,32 @@
-# MovieTime
+# Projects
 
-Website đặt vé xem phim, xây dựng theo hướng dẫn (tutorial) trực tuyến để thực hành quy trình phát triển full-stack, có tích hợp nhiều dịch vụ/API bên ngoài.
+Tổng hợp các project nhỏ được xây dựng để thực hành, chủ yếu học theo tutorial trên YouTube — mỗi project tập trung luyện 1 kỹ năng hoặc công nghệ cụ thể.
 
-## Công nghệ sử dụng
+## Danh sách project
 
-### Frontend (client)
-- **React 19** + **Vite** — nền tảng xây dựng giao diện
-- **React Router DOM** — điều hướng trang
-- **Tailwind CSS v4** — styling
-- **Radix UI** (Dialog, Label, Slot) — component UI có sẵn, dễ tùy biến
-- **Framer Motion** — hiệu ứng chuyển động, animation
-- **Clerk (@clerk/clerk-react)** — xác thực người dùng (đăng nhập/đăng ký)
-- **Socket.io-client** — nhận cập nhật theo thời gian thực (VD: trạng thái ghế đã được đặt)
-- **Axios** — gọi API tới backend
-- **React Player** — phát trailer/video phim
-- **Recharts** — biểu đồ (có thể dùng cho trang thống kê/quản trị)
-- **React Hot Toast, Sonner, SweetAlert2** — thông báo/popup cho người dùng
-- **date-fns** — xử lý ngày giờ
-- **Lucide React** — bộ icon
+### [MovieTime](./MovieTime)
+Website đặt vé xem phim — React, Node.js, Express, MongoDB. Thực hành quy trình phát triển full-stack: xem phim, chọn ghế, thanh toán trực tuyến, xuất vé kèm mã QR.
 
-### Backend (server)
-- **Node.js + Express 5** — xây dựng API
-- **MongoDB (Mongoose)** — cơ sở dữ liệu
-- **Clerk (@clerk/express, @clerk/clerk-sdk-node)** — xác thực phía server
-- **Stripe** — xử lý thanh toán trực tuyến
-- **Socket.io** — giao tiếp thời gian thực giữa server và client
-- **Cloudinary** — lưu trữ và quản lý hình ảnh (poster phim,...)
-- **QRCode** — tạo mã QR cho vé sau khi đặt thành công
-- **Google Generative AI (Gemini) & OpenAI** — tích hợp AI (gợi ý phim hoặc tính năng liên quan)
-- **Nodemailer & Resend** — gửi email (xác nhận đặt vé,...)
-- **Inngest** — xử lý tác vụ nền / job (background jobs)
+### [Color-Palete-Generator](./Color-Palete-Generator)
+Công cụ tạo bảng màu ngẫu nhiên — thực hành JavaScript cơ bản, thao tác DOM và xử lý sự kiện.
 
-## Tính năng chính
+### [DigitalClock](./DigitalClock)
+Đồng hồ điện tử hiển thị thời gian thực — thực hành JavaScript với `Date`, cập nhật giao diện theo thời gian thực.
 
-- Đăng nhập / đăng ký tài khoản
-- Xem danh sách phim, chi tiết phim, xem trailer
-- Chọn suất chiếu, chọn ghế ngồi
-- Đặt vé và thanh toán trực tuyến qua Stripe
-- Nhận vé kèm mã QR sau khi đặt thành công
-- Cập nhật trạng thái ghế/đặt vé theo thời gian thực (Socket.io)
-- Gửi email xác nhận sau khi đặt vé
-- Tích hợp AI hỗ trợ (gợi ý/tìm kiếm phim)
+### [Quiz-Game](./Quiz-Game)
+Trò chơi trắc nghiệm nhỏ — thực hành xử lý logic, state và tương tác người dùng bằng JavaScript.
+
+## Mục đích
+
+Repo này dùng để lưu lại quá trình tự học lập trình web thông qua việc làm theo các tutorial thực tế, từ đó làm quen dần với cú pháp, cấu trúc project, và cách một ứng dụng web vận hành từ giao diện đến xử lý dữ liệu.
+
+## Công nghệ đã tiếp xúc qua các project trong repo
+
+- JavaScript, React
+- Node.js, Express
+- MongoDB
+- HTML/CSS
 
 ## Ghi chú
 
-Project được xây dựng chủ yếu theo một khóa học/tutorial trực tuyến, nhằm thực hành xây dựng một ứng dụng full-stack có tích hợp nhiều dịch vụ bên ngoài thực tế (xác thực, thanh toán, realtime, AI, email). Một số phần nâng cao (thanh toán Stripe, tích hợp AI, xử lý webhook, tác vụ nền) được tìm hiểu và thêm vào trong quá trình luyện tập, hiện vẫn đang được tiếp tục tìm hiểu sâu hơn để nắm rõ bản chất hoạt động của từng phần.
+Đây là các project thực hành cá nhân, không phải sản phẩm hoàn chỉnh dùng trong môi trường thực tế. Một số project (như MovieTime) có tích hợp thêm tính năng nâng cao đang được tiếp tục tìm hiểu sâu hơn.
